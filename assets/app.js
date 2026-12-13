@@ -51,6 +51,7 @@
   });
   $("#lockbtn").addEventListener("click", () => {
     localStorage.removeItem(STORE_KEY); passphrase = null; model = null;
+    window.dispatchEvent(new CustomEvent("deck:lock"));
     $("#app").hidden = true; $("#lock").hidden = false; $("#pass").value = "";
   });
   $("#theme").addEventListener("click", () => {
@@ -195,6 +196,7 @@
     model = { data, apps, sent, responses, today };
     predict(model);
     render(model);
+    window.dispatchEvent(new CustomEvent("deck:update", { detail: model }));
   }
 
   /* Probability model (see "How these predictions work" in the UI). */
