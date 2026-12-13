@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#0b0b0b">
+<title>The AI Job Deck</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<div id="lock" class="lock">
+  <form id="unlock" class="lock-card" autocomplete="off">
+    <div class="brand"><span class="logo">◆</span> The AI Job Deck</div>
+    <p class="muted">Your data is end-to-end encrypted. Enter your passphrase to unlock it on this device.</p>
+    <input id="pass" type="password" placeholder="Passphrase" autocomplete="current-password" aria-label="Passphrase" required>
+    <label class="check"><input id="remember" type="checkbox"> Remember on this device</label>
+    <button type="submit">Unlock</button>
+    <p id="lock-err" class="err" role="alert"></p>
+  </form>
+</div>
+
+<div id="app" class="viz-root" hidden>
+  <header class="top">
+    <div class="brand"><span class="logo">◆</span> The AI Job Deck</div>
+    <div class="top-right">
+      <span id="live" class="live" title="Checks for new data every minute"><span class="dot"></span><span id="live-text">Live</span></span>
+      <button id="theme" class="ghost" aria-label="Toggle dark mode">Theme</button>
+      <button id="lockbtn" class="ghost">Lock</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="overview" class="active">Overview</button>
+    <button role="tab" data-tab="predict">Predictions</button>
+    <button role="tab" data-tab="inbox">Responses</button>
+    <button role="tab" data-tab="apps">Applications</button>
+  </nav>
+
+  <main>
+    <section id="tab-overview" class="tab">
+      <div id="alerts"></div>
+      <div id="kpis" class="kpis"></div>
+      <div class="grid">
+        <div class="card wide"><h3>Applications per day, by outcome</h3><div id="ch-daily" class="chart"></div></div>
+        <div class="card"><h3>Pipeline</h3><div id="ch-funnel" class="chart"></div></div>
+        <div class="card"><h3>Reply rate by channel</h3><div id="ch-channel" class="chart"></div></div>
+        <div class="card"><h3>Where you applied</h3><div id="ch-region" class="chart"></div></div>
+        <div class="card"><h3>Outcomes by fit</h3><div id="ch-fit" class="chart"></div></div>
+        <div class="card"><h3>Days until a reply</h3><div id="ch-lag" class="chart"></div></div>
+        <div class="card"><h3>Why rejections happen</h3><div id="ch-reasons" class="chart"></div></div>
+        <div class="card"><h3>Top companies</h3><div id="ch-companies" class="chart"></div></div>
+      </div>
+    </section>
+
+    <section id="tab-predict" class="tab" hidden>
+      <div id="pred-kpis" class="kpis"></div>
+      <div class="grid">
+        <div class="card wide"><h3>Replies expected over the next 14 days</h3><div id="ch-forecast" class="chart"></div></div>
+        <div class="card wide"><h3>Most likely to turn into an interview</h3><div id="tbl-likely"></div></div>
+        <div class="card"><h3>Worth a follow-up now</h3><div id="tbl-follow"></div></div>
+        <div class="card"><h3>Probably gone quiet</h3><div id="tbl-ghost"></div></div>
+        <div class="card wide"><h3>How these predictions work</h3><div id="method" class="muted small"></div></div>
+      </div>
+    </section>
+
+    <section id="tab-inbox" class="tab" hidden>
+      <div class="card"><h3>Every employer reply, newest first</h3><div id="tbl-resp"></div></div>
+    </section>
+
+    <section id="tab-apps" class="tab" hidden>
+      <div class="filters">
+        <input id="q" type="search" placeholder="Search company, role, location" aria-label="Search">
+        <select id="f-status" aria-label="Status"></select>
+        <select id="f-via" aria-label="Channel"></select>
+        <select id="f-region" aria-label="Region"></select>
+        <span id="count" class="muted"></span>
+      </div>
+      <div class="card"><div id="tbl-apps"></div></div>
+    </section>
+  </main>
+  <footer class="muted small">Updated <span id="updated">–</span>. Data is decrypted only in this browser.</footer>
+  <div id="tip" class="tip" hidden></div>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

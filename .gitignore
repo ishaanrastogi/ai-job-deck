@@ -1,0 +1,15 @@
+# Never commit raw tracker data, keys or secrets.
+*.xlsx
+*.xls
+*.csv
+*.pdf
+*.docx
+data/*.json
+!data/deck.enc.json
+*.key
+*passphrase*
+.env
+.env.*
+*.pem
+.DS_Store
+__pycache__/
